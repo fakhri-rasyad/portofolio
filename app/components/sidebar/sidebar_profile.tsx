@@ -31,15 +31,6 @@ const Socials = [
 export function SidebarProfile({ image }: SidebarProfileProp) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <Image
-        className="rounded-full object-cover border"
-        src={image}
-        alt="Fakhri Rasyad"
-        width={112}
-        height={112}
-        priority
-      />
-
       <Field className="items-center text-center">
         <FieldTitle className="text-xl font-bold">Fakhri Rasyad</FieldTitle>
 
@@ -49,14 +40,9 @@ export function SidebarProfile({ image }: SidebarProfileProp) {
           Open to Opportunities
         </Badge>
 
-        <div className="flex items-center gap-1 text-muted-foreground text-xs mt-1">
-          <MapPin size={14} />
-          Makassar, Indonesia
-        </div>
-
         <FieldDescription className="text-justify mt-3 leading-relaxed">
-          Building scalable backend services, web applications, and IoT-based
-          systems using modern technologies.
+          Membangun sistem IoT, aplikasi web dan sistem backend yang
+          berskalabilitas dengan teknologi modern
         </FieldDescription>
         <div className="flex items-center justify-center gap-4 w-full">
           {Socials.map((social) => {
