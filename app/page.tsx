@@ -1,10 +1,12 @@
-import { Notebook } from "lucide-react";
-import { WebSection } from "./components/section";
-import { Input } from "@/components/ui/input";
-import { Sidebar } from "./components/sidebar/sidebar";
+"use client";
+
 import { Card } from "@/components/ui/card";
-import { IntroductionSection } from "./components/contens/introduction";
+import { IntroductionSection } from "./components/contents/introduction";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TechStackSection } from "./components/contents/tech_stack";
+import { ExperienceSection } from "./components/contents/pengelaman";
+import { ProjectsSection } from "./components/contents/project";
+import { useEffect, useState } from "react";
 
 const contents = [
   {
@@ -13,29 +15,71 @@ const contents = [
     section: <IntroductionSection />,
   },
   {
-    label: "pengalaman",
-    value: "pengalaman",
-    section: <IntroductionSection />,
+    label: "Tech Stack",
+    value: "tech_stack",
+    section: <TechStackSection />,
   },
-  { label: "Proyek", value: "projek", section: <h1>Test</h1> },
+  {
+    label: "Pengalaman",
+    value: "pengalaman",
+    section: <ExperienceSection />,
+  },
+  {
+    label: "Projek",
+    value: "projek",
+    section: <ProjectsSection />,
+  },
 ];
 
 export default function Home() {
+  const [isMediumScreen, setIsMediumScreen] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+
+    const handleChange = (event: MediaQueryListEvent) => {
+      setIsMediumScreen(event.matches);
+    };
+
+    setIsMediumScreen(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener("change", handleChange);
+    };
+  }, []);
+
   return (
-    <div className="w-fill  bg-zinc-50 font-sans dark:bg-black">
-      <main className="grid grid-cols-1 lg:grid-cols-4 h-screen gap-8 items-center justify-between py-32 px-120 bg-white dark:bg-black sm:items-start">
-        {/* <Sidebar image="/profile_picture.jpg" /> */}
-        <Card className="col-span-1 lg:col-span-4 h-full items-end p-4">
-          <Tabs defaultValue={"introduction"} className={"w-full"}>
-            <TabsList>
+    <div className="min-h-screen w-full bg-zinc-50 font-sans dark:bg-black">
+      <main className="mx-auto flex min-h-screen w-full max-w-7xl items-start justify-center px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <Card className="w-full min-w-0 p-4 sm:p-6">
+          <Tabs
+            defaultValue="introduction"
+            orientation={isMediumScreen ? "horizontal" : "vertical"}
+            className={`w-full min-w-0 ${
+              isMediumScreen ? "" : "flex flex-col"
+            }`}
+          >
+            <TabsList
+              className={`mb-4 h-auto gap-1 ${
+                isMediumScreen
+                  ? "w-full flex-row flex-wrap justify-start"
+                  : "w-full flex-col items-stretch justify-start"
+              }`}
+            >
               {contents.map((c) => (
                 <TabsTrigger key={c.value} value={c.value}>
                   {c.label}
                 </TabsTrigger>
               ))}
             </TabsList>
+
             {contents.map((c) => (
-              <TabsContent key={c.value} value={c.value}>
+              <TabsContent
+                key={c.value}
+                value={c.value}
+                className="mt-4 min-w-0"
+              >
                 {c.section}
               </TabsContent>
             ))}
